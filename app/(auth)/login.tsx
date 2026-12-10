@@ -3,9 +3,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ImageBackground, Pressable, StyleSheet, TextInput, View, ScrollView } from 'react-native';
-import { Button, Input, Text } from '../src/components/ui';
-import { normalizeEmail, validateEmail } from '../src/features/auth/validation';
-import { useSessionStore } from '../src/lib/providers/store/sessionStore';
+import { Button, Input, Text } from '../../src/components/ui';
+import { normalizeEmail, validateEmail } from '../../src/features/auth/validation';
+import { useSessionStore } from '../../src/lib/providers/store/sessionStore';
 
 export default function LoginScreen() {
   const router = useRouter();

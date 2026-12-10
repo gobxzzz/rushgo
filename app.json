@@ -13,6 +13,16 @@
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c051f752-a7fa-45e4-b42f-f50420702bfe"
+      }
+    }
   }
 }
