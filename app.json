@@ -9,10 +9,20 @@
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0A0B10",
     "android": {
-      "package": "com.rushgo.app"
+      "package": "com.gobxzzz.rushgo.v2"
     },
     "plugins": [
       "expo-router"
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c051f752-a7fa-45e4-b42f-f50420702bfe"
+      }
+    }
   }
 }
