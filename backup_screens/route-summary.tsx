@@ -4,7 +4,6 @@ import {
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useState, useEffect, useRef, useMemo, type ComponentRef } from 'react';
 import { Ionicons } from '@expo/vector-icons';
-import MapView, { Polyline } from 'react-native-maps';
 import * as ImagePicker from 'expo-image-picker';
 import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
@@ -76,26 +75,6 @@ export default function RouteSummaryScreen() {
   const savingRef = useRef(false);
   const mountedRef = useRef(true);
 
-  // Calcular la región del mapa basada en la ruta
-  const mapRegion = useMemo(() => {
-    if (!points || points.length === 0) return { latitude: 10.4806, longitude: -66.9036, latitudeDelta: 0.01, longitudeDelta: 0.01 };
-    const lats = points.map(p => p.lat);
-    const lons = points.map(p => p.lng);
-    const minLat = Math.min(...lats);
-    const maxLat = Math.max(...lats);
-    const minLon = Math.min(...lons);
-    const maxLon = Math.max(...lons);
-    
-    return {
-      latitude: (minLat + maxLat) / 2,
-      longitude: (minLon + maxLon) / 2,
-      latitudeDelta: Math.max(0.005, (maxLat - minLat) * 1.5),
-      longitudeDelta: Math.max(0.005, (maxLon - minLon) * 1.5),
-    };
-  }, [points]);
-
-  // Coordenadas para el Polyline del mapa
-  const polylineCoords = useMemo(() => points.map(p => ({ latitude: p.lat, longitude: p.lng })), [points]);
 
   async function save(s: SessionRow) {
     if (savingRef.current) return;
@@ -237,23 +216,9 @@ export default function RouteSummaryScreen() {
               <View style={styles.darkOverlay} />
             </ImageBackground>
           ) : (
-            <View style={styles.backgroundMedia}>
-              <MapView
-                style={StyleSheet.absoluteFill}
-                region={mapRegion}
-                customMapStyle={darkMapStyle}
-                scrollEnabled={false}
-                zoomEnabled={false}
-                pitchEnabled={false}
-                rotateEnabled={false}
-              >
-                {polylineCoords.length > 1 && (
-                  <>
-                    {isNeon && <Polyline coordinates={polylineCoords} strokeColor="rgba(0, 85, 255, 0.3)" strokeWidth={12} />}
-                    <Polyline coordinates={polylineCoords} strokeColor="#0055FF" strokeWidth={5} />
-                  </>
-                )}
-              </MapView>
+            <View style={[styles.backgroundMedia, styles.mapFallback]}>
+              {isNeon && <View style={styles.routeGlow} />}
+              <View style={styles.routeLine} />
               <View style={styles.darkOverlay} />
             </View>
           )}
@@ -345,16 +310,6 @@ export default function RouteSummaryScreen() {
   );
 }
 
-const darkMapStyle = [
-  { "elementType": "geometry", "stylers": [{ "color": "#1A1C23" }] },
-  { "elementType": "labels.text.fill", "stylers": [{ "color": "#AAAAAA" }] },
-  { "elementType": "labels.text.stroke", "stylers": [{ "color": "#1A1C23" }] },
-  { "featureType": "administrative", "elementType": "geometry", "stylers": [{ "color": "#2A2C35" }] },
-  { "featureType": "poi", "elementType": "geometry", "stylers": [{ "color": "#12141A" }] },
-  { "featureType": "road", "elementType": "geometry", "stylers": [{ "color": "#2A2C35" }] },
-  { "featureType": "water", "elementType": "geometry", "stylers": [{ "color": "#0A0B10" }] }
-];
-
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#0A0B10' },
   center: { justifyContent: 'center', alignItems: 'center' },
@@ -372,6 +327,29 @@ const styles = StyleSheet.create({
   },
   backgroundMedia: {
     ...StyleSheet.absoluteFill,
+  },
+  mapFallback: {
+    backgroundColor: '#141722',
+  },
+  routeGlow: {
+    position: 'absolute',
+    width: '70%',
+    height: 12,
+    borderRadius: 6,
+    backgroundColor: 'rgba(0, 85, 255, 0.35)',
+    left: '15%',
+    top: '46%',
+    transform: [{ rotate: '-18deg' }],
+  },
+  routeLine: {
+    position: 'absolute',
+    width: '62%',
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: '#0055FF',
+    left: '19%',
+    top: '46%',
+    transform: [{ rotate: '-18deg' }],
   },
   darkOverlay: {
     ...StyleSheet.absoluteFill,
