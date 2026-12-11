@@ -2,14 +2,14 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ImageBackground, Pressable, StyleSheet, TextInput, View, ScrollView } from 'react-native';
-import { Button, Input, Text } from '../../src/components/ui';
-import { isUsernameAvailable } from '../../src/features/auth/authService';
+import { Button, Input, Text } from '../src/components/ui';
+import { isUsernameAvailable } from '../src/features/auth/authService';
 import {
   normalizeEmail, sanitizeUsernameInput, validateDisplayName, validateEmail,
   validatePassword, validateUsername,
-} from '../../src/features/auth/validation';
-import { useSessionStore } from '../../src/lib/providers/store/sessionStore';
-import { colors, spacing } from '../../src/theme/theme';
+} from '../src/features/auth/validation';
+import { useSessionStore } from '../src/lib/providers/store/sessionStore';
+import { colors, spacing } from '../src/theme/theme';
 
 interface Errors {
   displayName?: string | null; username?: string | null; email?: string | null;
